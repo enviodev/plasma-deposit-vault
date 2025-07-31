@@ -9,7 +9,9 @@ import {
   BoringVault_Exit,
   BoringVault_OwnershipTransferred,
   BoringVault_Transfer,
+  Token,
 } from "generated";
+import { getTokenConfig } from "./tokenConfig";
 
 BoringVault.Approval.handler(async ({ event, context }) => {
   const entity: BoringVault_Approval = {
@@ -33,6 +35,39 @@ BoringVault.AuthorityUpdated.handler(async ({ event, context }) => {
 });
 
 BoringVault.Enter.handler(async ({ event, context }) => {
+  // Handle Token entity first
+  const tokenConfig = getTokenConfig(event.params.asset);
+  let tokenId: string | undefined = undefined;
+
+  if (tokenConfig) {
+    tokenId = event.params.asset.toLowerCase();
+    let token = await context.Token.get(tokenId);
+
+    if (!token) {
+      // Create new token entity
+      token = {
+        id: tokenId,
+        address: event.params.asset,
+        name: tokenConfig.name,
+        symbol: tokenConfig.symbol,
+        decimals: tokenConfig.decimals,
+        totalDeposits: event.params.amount,
+        depositCount: 1,
+        lastDepositTimestamp: BigInt(event.block.timestamp),
+      };
+    } else {
+      // Update existing token entity
+      token = {
+        ...token,
+        totalDeposits: token.totalDeposits + event.params.amount,
+        depositCount: token.depositCount + 1,
+        lastDepositTimestamp: BigInt(event.block.timestamp),
+      };
+    }
+
+    context.Token.set(token);
+  }
+
   const entity: BoringVault_Enter = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     from: event.params.from,
@@ -40,6 +75,7 @@ BoringVault.Enter.handler(async ({ event, context }) => {
     amount: event.params.amount,
     to: event.params.to,
     shares: event.params.shares,
+    token_id: tokenId,
   };
 
   context.BoringVault_Enter.set(entity);

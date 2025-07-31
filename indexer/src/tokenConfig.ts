@@ -1,0 +1,37 @@
+export interface TokenConfig {
+    address: string;
+    name: string;
+    symbol: string;
+    decimals: number;
+}
+
+export const TOKEN_CONFIGS: Record<string, TokenConfig> = {
+    "0x6b175474e89094c44da98b954eedeac495271d0f": {
+        address: "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        name: "Dai Stablecoin",
+        symbol: "DAI",
+        decimals: 18,
+    },
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": {
+        address: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        name: "USD Coin",
+        symbol: "USDC",
+        decimals: 6,
+    },
+    "0xdac17f958d2ee523a2206206994597c13d831ec7": {
+        address: "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        name: "Tether USD",
+        symbol: "USDT",
+        decimals: 6,
+    },
+    "0xdc035d45d973e3ec169d2276ddab16f1e407384f": {
+        address: "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+        name: "USDS",
+        symbol: "USDS",
+        decimals: 18,
+    },
+};
+
+export function getTokenConfig(address: string): TokenConfig | null {
+    return TOKEN_CONFIGS[address.toLowerCase()] || null;
+} 
