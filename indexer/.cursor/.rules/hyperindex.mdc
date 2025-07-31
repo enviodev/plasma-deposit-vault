@@ -83,6 +83,9 @@ if (stream) {
 ## Schema Rules
 - Do not add the @entity decorator to GraphQL schema types
 - Avoid schema fields like dailyVolume or other time-series fields that aggregate over time — these are typically inaccurate
+- **NEVER use arrays of entities** (e.g., `[Enter!]!` or `[User!]!`) - Envio doesn't support this
+- Use `entity_id` fields for relationships instead of entity arrays
+- Example: `user_id: String!` instead of `user: User!` or `users: [User!]!`
 
 ## Config Rules
 - If using event.transaction.hash or other transaction-level data, explicitly define it under field_selection in config.yaml
