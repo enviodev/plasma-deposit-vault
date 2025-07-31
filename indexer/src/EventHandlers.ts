@@ -3,35 +3,35 @@
  */
 import {
   BoringVault,
-  BoringVault_Approval,
-  BoringVault_AuthorityUpdated,
-  BoringVault_Enter,
-  BoringVault_Exit,
-  BoringVault_OwnershipTransferred,
-  BoringVault_Transfer,
+  Approval,
+  AuthorityUpdated,
+  Enter,
+  Exit,
+  OwnershipTransferred,
+  Transfer,
   Token,
 } from "generated";
 import { getTokenConfig } from "./tokenConfig";
 
 BoringVault.Approval.handler(async ({ event, context }) => {
-  const entity: BoringVault_Approval = {
+  const entity: Approval = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     owner: event.params.owner,
     spender: event.params.spender,
     amount: event.params.amount,
   };
 
-  context.BoringVault_Approval.set(entity);
+  context.Approval.set(entity);
 });
 
 BoringVault.AuthorityUpdated.handler(async ({ event, context }) => {
-  const entity: BoringVault_AuthorityUpdated = {
+  const entity: AuthorityUpdated = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     user: event.params.user,
     newAuthority: event.params.newAuthority,
   };
 
-  context.BoringVault_AuthorityUpdated.set(entity);
+  context.AuthorityUpdated.set(entity);
 });
 
 BoringVault.Enter.handler(async ({ event, context }) => {
@@ -94,7 +94,7 @@ BoringVault.Enter.handler(async ({ event, context }) => {
 
   context.DailyDepositAggregate.set(dailyAggregate);
 
-  const entity: BoringVault_Enter = {
+  const entity: Enter = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     from: event.params.from,
     asset: event.params.asset,
@@ -104,11 +104,11 @@ BoringVault.Enter.handler(async ({ event, context }) => {
     token_id: tokenId,
   };
 
-  context.BoringVault_Enter.set(entity);
+  context.Enter.set(entity);
 });
 
 BoringVault.Exit.handler(async ({ event, context }) => {
-  const entity: BoringVault_Exit = {
+  const entity: Exit = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     to: event.params.to,
     asset: event.params.asset,
@@ -117,26 +117,26 @@ BoringVault.Exit.handler(async ({ event, context }) => {
     shares: event.params.shares,
   };
 
-  context.BoringVault_Exit.set(entity);
+  context.Exit.set(entity);
 });
 
 BoringVault.OwnershipTransferred.handler(async ({ event, context }) => {
-  const entity: BoringVault_OwnershipTransferred = {
+  const entity: OwnershipTransferred = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     user: event.params.user,
     newOwner: event.params.newOwner,
   };
 
-  context.BoringVault_OwnershipTransferred.set(entity);
+  context.OwnershipTransferred.set(entity);
 });
 
 BoringVault.Transfer.handler(async ({ event, context }) => {
-  const entity: BoringVault_Transfer = {
+  const entity: Transfer = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     from: event.params.from,
     to: event.params.to,
     amount: event.params.amount,
   };
 
-  context.BoringVault_Transfer.set(entity);
+  context.Transfer.set(entity);
 });
