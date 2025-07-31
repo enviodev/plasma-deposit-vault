@@ -18,6 +18,7 @@ type Enter {
   amount: BigInt!
   to: String!
   shares: BigInt!
+  timestamp: BigInt!
   token: Token
 }
 

@@ -23,7 +23,7 @@ const CumulativeDeposits: React.FC<CumulativeDepositsProps> = ({ data }) => {
     const formatDate = (date: string) => format(new Date(date), 'MMM dd');
 
     return (
-        <div className="h-80">
+        <div className="h-96 pb-8">
             <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={cumulativeData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
@@ -34,14 +34,14 @@ const CumulativeDeposits: React.FC<CumulativeDepositsProps> = ({ data }) => {
                         fontSize={12}
                     />
                     <YAxis
-                        tickFormatter={formatUSD}
+                        tickFormatter={(value) => `$${(value / 1000).toFixed(0)}K`}
                         stroke="#a0a0a0"
                         fontSize={12}
                     />
                     <Tooltip
                         contentStyle={{
-                            backgroundColor: '#111111',
-                            border: '1px solid #1a1a1a',
+                            backgroundColor: '#333333',
+                            border: '1px solid #444444',
                             borderRadius: '6px',
                             color: '#f5f5f5',
                         }}
@@ -51,10 +51,10 @@ const CumulativeDeposits: React.FC<CumulativeDepositsProps> = ({ data }) => {
                     <Line
                         type="monotone"
                         dataKey="cumulative"
-                        stroke="#3b82f6"
+                        stroke="#77BEF0"
                         strokeWidth={2}
-                        dot={{ fill: '#3b82f6', strokeWidth: 2, r: 4 }}
-                        activeDot={{ r: 6, stroke: '#3b82f6', strokeWidth: 2 }}
+                        dot={{ fill: '#77BEF0', strokeWidth: 2, r: 4 }}
+                        activeDot={{ r: 6, stroke: '#77BEF0', strokeWidth: 2 }}
                     />
                 </LineChart>
             </ResponsiveContainer>

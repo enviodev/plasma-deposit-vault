@@ -7,14 +7,16 @@ interface TopDepositorsProps {
 }
 
 const TopDepositors: React.FC<TopDepositorsProps> = ({ data }) => {
-    const formatUSD = (value: string) => `$${parseFloat(value).toLocaleString()}`;
+    const normalizeWei = (value: string) => parseFloat(value) / Math.pow(10, 18);
+    const formatUSD = (value: string) => `$${normalizeWei(value).toLocaleString()}`;
+    const formatShares = (value: string) => parseFloat(value).toLocaleString();
     const formatAddress = (address: string) => `${address.slice(0, 6)}...${address.slice(-4)}`;
     const formatDate = (timestamp: string) => format(new Date(parseInt(timestamp) * 1000), 'MMM dd, yyyy');
 
     return (
-        <div className="h-80 overflow-y-auto">
+        <div className="h-96 overflow-y-auto">
             <div className="space-y-2">
-                {data.slice(0, 10).map((user, index) => (
+                {data.slice(0, 50).map((user, index) => (
                     <div
                         key={user.id}
                         className="bg-terminal-bg border border-terminal-border rounded p-3 hover:border-terminal-accent transition-colors"
@@ -31,9 +33,14 @@ const TopDepositors: React.FC<TopDepositorsProps> = ({ data }) => {
                                     #{index + 1}
                                 </div>
                                 <div>
-                                    <div className="text-terminal-accent font-mono text-sm">
+                                    <a
+                                        href={`https://etherscan.com/address/${user.address}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-terminal-accent font-mono text-sm hover:text-terminal-accent-dim transition-colors cursor-pointer"
+                                    >
                                         {formatAddress(user.address)}
-                                    </div>
+                                    </a>
                                     <div className="text-terminal-text-dim text-xs">
                                         {user.depositCount} deposit{user.depositCount !== 1 ? 's' : ''}
                                     </div>
@@ -44,7 +51,7 @@ const TopDepositors: React.FC<TopDepositorsProps> = ({ data }) => {
                                     {formatUSD(user.totalDeposits)}
                                 </div>
                                 <div className="text-terminal-text-dim text-xs">
-                                    {parseFloat(user.totalShares).toLocaleString()} shares
+                                    {formatShares(user.totalShares)} shares
                                 </div>
                             </div>
                         </div>

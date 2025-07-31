@@ -69,12 +69,12 @@ BoringVault.Enter.handler(async ({ event, context }) => {
     context.Token.set(token);
   }
 
-    // Handle DailyDepositAggregate
+  // Handle DailyDepositAggregate
   const date = new Date(Number(event.block.timestamp) * 1000).toISOString().split('T')[0]; // YYYY-MM-DD format
   const dailyAggregateId = date; // Use date as unique ID since all assets are stablecoins
-  
+
   let dailyAggregate = await context.DailyDepositAggregate.get(dailyAggregateId);
-  
+
   if (!dailyAggregate) {
     // Create new daily aggregate
     const normalizedAmount = normalizeAmountToUSD(event.params.amount, event.params.asset);
@@ -140,6 +140,7 @@ BoringVault.Enter.handler(async ({ event, context }) => {
     amount: event.params.amount,
     to: event.params.to,
     shares: event.params.shares,
+    timestamp: BigInt(event.block.timestamp),
     token_id: tokenId,
   };
 

@@ -35,6 +35,7 @@ export interface Enter {
     amount: string;
     to: string;
     shares: string;
+    timestamp: string;
     token_id?: string;
 }
 

@@ -18,49 +18,51 @@ const SharesVsDeposits: React.FC<SharesVsDepositsProps> = ({ data }) => {
     const formatRatio = (value: number) => value.toFixed(4);
 
     return (
-        <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-                <ScatterChart>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
-                    <XAxis
-                        type="number"
-                        dataKey="amount"
-                        name="Deposit Amount"
-                        stroke="#a0a0a0"
-                        fontSize={12}
-                        tickFormatter={formatNumber}
-                    />
-                    <YAxis
-                        type="number"
-                        dataKey="shares"
-                        name="Shares Issued"
-                        stroke="#a0a0a0"
-                        fontSize={12}
-                        tickFormatter={formatNumber}
-                    />
-                    <ZAxis type="number" dataKey="ratio" range={[20, 400]} />
-                    <Tooltip
-                        contentStyle={{
-                            backgroundColor: '#111111',
-                            border: '1px solid #1a1a1a',
-                            borderRadius: '6px',
-                            color: '#f5f5f5',
-                        }}
-                        formatter={(value: number, name: string) => [
-                            formatNumber(value),
-                            name === 'amount' ? 'Amount' : name === 'shares' ? 'Shares' : 'Ratio'
-                        ]}
-                        labelFormatter={(label) => `Asset: ${label}`}
-                    />
-                    <Scatter
-                        data={chartData}
-                        fill="#3b82f6"
-                        stroke="#3b82f6"
-                        strokeWidth={1}
-                    />
-                </ScatterChart>
-            </ResponsiveContainer>
-            <div className="text-center mt-4">
+        <div className="h-96">
+            <div className="h-4/5">
+                <ResponsiveContainer width="100%" height="100%">
+                    <ScatterChart>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
+                        <XAxis
+                            type="number"
+                            dataKey="amount"
+                            name="Deposit Amount"
+                            stroke="#a0a0a0"
+                            fontSize={12}
+                            tickFormatter={formatNumber}
+                        />
+                        <YAxis
+                            type="number"
+                            dataKey="shares"
+                            name="Shares Issued"
+                            stroke="#a0a0a0"
+                            fontSize={12}
+                            tickFormatter={formatNumber}
+                        />
+                        <ZAxis type="number" dataKey="ratio" range={[20, 400]} />
+                        <Tooltip
+                            contentStyle={{
+                                backgroundColor: '#333333',
+                                border: '1px solid #444444',
+                                borderRadius: '6px',
+                                color: '#f5f5f5',
+                            }}
+                            formatter={(value: number, name: string) => [
+                                formatNumber(value),
+                                name === 'amount' ? 'Amount' : name === 'shares' ? 'Shares' : 'Ratio'
+                            ]}
+                            labelFormatter={(label) => `Asset: ${label}`}
+                        />
+                        <Scatter
+                            data={chartData}
+                            fill="#77BEF0"
+                            stroke="#77BEF0"
+                            strokeWidth={1}
+                        />
+                    </ScatterChart>
+                </ResponsiveContainer>
+            </div>
+            <div className="h-1/5 text-center">
                 <div className="text-terminal-text-dim text-sm">
                     Average Ratio: {(chartData.reduce((sum, d) => sum + d.ratio, 0) / chartData.length).toFixed(4)}
                 </div>

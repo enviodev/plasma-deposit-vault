@@ -28,38 +28,40 @@ const DepositWindow: React.FC<DepositWindowProps> = ({ data }) => {
     const peakDay = chartData.reduce((max, item) => item.count > max.count ? item : max, chartData[0]);
 
     return (
-        <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
-                    <XAxis
-                        dataKey="date"
-                        tickFormatter={formatDate}
-                        stroke="#a0a0a0"
-                        fontSize={12}
-                    />
-                    <YAxis
-                        stroke="#a0a0a0"
-                        fontSize={12}
-                    />
-                    <Tooltip
-                        contentStyle={{
-                            backgroundColor: '#111111',
-                            border: '1px solid #1a1a1a',
-                            borderRadius: '6px',
-                            color: '#f5f5f5',
-                        }}
-                        labelFormatter={(label) => formatDate(label as string)}
-                        formatter={(value: number) => [value, 'New Users']}
-                    />
-                    <Bar
-                        dataKey="count"
-                        fill="#06b6d4"
-                        radius={[2, 2, 0, 0]}
-                    />
-                </BarChart>
-            </ResponsiveContainer>
-            <div className="mt-4 text-center">
+        <div className="h-96">
+            <div className="h-3/5">
+                <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={chartData}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
+                        <XAxis
+                            dataKey="date"
+                            tickFormatter={formatDate}
+                            stroke="#a0a0a0"
+                            fontSize={12}
+                        />
+                        <YAxis
+                            stroke="#a0a0a0"
+                            fontSize={12}
+                        />
+                        <Tooltip
+                            contentStyle={{
+                                backgroundColor: '#333333',
+                                border: '1px solid #444444',
+                                borderRadius: '6px',
+                                color: '#f5f5f5',
+                            }}
+                            labelFormatter={(label) => formatDate(label as string)}
+                            formatter={(value: number) => [value, 'New Users']}
+                        />
+                        <Bar
+                            dataKey="count"
+                            fill="#FF894F"
+                            radius={[2, 2, 0, 0]}
+                        />
+                    </BarChart>
+                </ResponsiveContainer>
+            </div>
+            <div className="h-2/5 text-center">
                 <div className="text-terminal-info text-lg font-bold">
                     {peakDay?.count || 0}
                 </div>

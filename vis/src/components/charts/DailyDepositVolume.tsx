@@ -18,7 +18,7 @@ const DailyDepositVolume: React.FC<DailyDepositVolumeProps> = ({ data }) => {
     const formatDate = (date: string) => format(new Date(date), 'MMM dd');
 
     return (
-        <div className="h-80">
+        <div className="h-96 pb-8">
             <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={chartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
@@ -30,7 +30,7 @@ const DailyDepositVolume: React.FC<DailyDepositVolumeProps> = ({ data }) => {
                     />
                     <YAxis
                         yAxisId="left"
-                        tickFormatter={formatUSD}
+                        tickFormatter={(value) => `$${(value / 1000).toFixed(0)}K`}
                         stroke="#a0a0a0"
                         fontSize={12}
                     />
@@ -42,8 +42,8 @@ const DailyDepositVolume: React.FC<DailyDepositVolumeProps> = ({ data }) => {
                     />
                     <Tooltip
                         contentStyle={{
-                            backgroundColor: '#111111',
-                            border: '1px solid #1a1a1a',
+                            backgroundColor: '#333333',
+                            border: '1px solid #444444',
                             borderRadius: '6px',
                             color: '#f5f5f5',
                         }}
@@ -56,18 +56,18 @@ const DailyDepositVolume: React.FC<DailyDepositVolumeProps> = ({ data }) => {
                     <Legend />
                     <Bar
                         dataKey="amount"
-                        fill="#6366f1"
+                        fill="#77BEF0"
                         yAxisId="left"
                         radius={[2, 2, 0, 0]}
                     />
                     <Line
                         type="monotone"
                         dataKey="count"
-                        stroke="#f59e0b"
+                        stroke="#FFCB61"
                         strokeWidth={2}
                         yAxisId="right"
-                        dot={{ fill: '#f59e0b', strokeWidth: 2, r: 3 }}
-                        activeDot={{ r: 5, stroke: '#f59e0b', strokeWidth: 2 }}
+                        dot={{ fill: '#FFCB61', strokeWidth: 2, r: 3 }}
+                        activeDot={{ r: 5, stroke: '#FFCB61', strokeWidth: 2 }}
                     />
                 </ComposedChart>
             </ResponsiveContainer>

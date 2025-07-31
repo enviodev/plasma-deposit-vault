@@ -51,6 +51,7 @@ export const GET_ALL_DEPOSITS = gql`
       amount
       to
       shares
+      timestamp
       token_id
     }
   }
@@ -75,7 +76,7 @@ export const GET_DASHBOARD_DATA = gql`
       depositCount
       lastDepositTimestamp
     }
-    User(order_by: { totalDeposits: desc }, limit: 50) {
+    User(order_by: { totalDeposits: desc }) {
       id
       address
       totalShares
@@ -85,6 +86,7 @@ export const GET_DASHBOARD_DATA = gql`
       lastDepositTimestamp
       tokensDeposited
     }
+
     Enter(order_by: { id: asc }) {
       id
       from
@@ -92,6 +94,7 @@ export const GET_DASHBOARD_DATA = gql`
       amount
       to
       shares
+      timestamp
       token_id
     }
   }

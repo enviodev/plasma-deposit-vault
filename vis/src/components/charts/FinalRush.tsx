@@ -24,45 +24,47 @@ const FinalRush: React.FC<FinalRushProps> = ({ data }) => {
     const avgDaily = totalLast7Days / 7;
 
     return (
-        <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
-                    <XAxis
-                        dataKey="date"
-                        tickFormatter={formatDate}
-                        stroke="#a0a0a0"
-                        fontSize={12}
-                    />
-                    <YAxis
-                        tickFormatter={formatUSD}
-                        stroke="#a0a0a0"
-                        fontSize={12}
-                    />
-                    <Tooltip
-                        contentStyle={{
-                            backgroundColor: '#111111',
-                            border: '1px solid #1a1a1a',
-                            borderRadius: '6px',
-                            color: '#f5f5f5',
-                        }}
-                        labelFormatter={(label) => formatDate(label as string)}
-                        formatter={(value: number, name: string) => [
-                            formatUSD(value),
-                            name === 'amount' ? 'USD Volume' : 'Deposit Count'
-                        ]}
-                    />
-                    <Area
-                        type="monotone"
-                        dataKey="amount"
-                        stroke="#ef4444"
-                        fill="#ef4444"
-                        fillOpacity={0.3}
-                        strokeWidth={2}
-                    />
-                </AreaChart>
-            </ResponsiveContainer>
-            <div className="mt-4 text-center">
+        <div className="h-96">
+            <div className="h-4/5">
+                <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={chartData}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" />
+                        <XAxis
+                            dataKey="date"
+                            tickFormatter={formatDate}
+                            stroke="#a0a0a0"
+                            fontSize={12}
+                        />
+                        <YAxis
+                            tickFormatter={formatUSD}
+                            stroke="#a0a0a0"
+                            fontSize={12}
+                        />
+                        <Tooltip
+                            contentStyle={{
+                                backgroundColor: '#333333',
+                                border: '1px solid #444444',
+                                borderRadius: '6px',
+                                color: '#f5f5f5',
+                            }}
+                            labelFormatter={(label) => formatDate(label as string)}
+                            formatter={(value: number, name: string) => [
+                                formatUSD(value),
+                                name === 'amount' ? 'USD Volume' : 'Deposit Count'
+                            ]}
+                        />
+                        <Area
+                            type="monotone"
+                            dataKey="amount"
+                            stroke="#EA5B6F"
+                            fill="#EA5B6F"
+                            fillOpacity={0.3}
+                            strokeWidth={2}
+                        />
+                    </AreaChart>
+                </ResponsiveContainer>
+            </div>
+            <div className="h-1/5 text-center">
                 <div className="text-terminal-error text-lg font-bold">
                     ${totalLast7Days.toLocaleString()}
                 </div>
