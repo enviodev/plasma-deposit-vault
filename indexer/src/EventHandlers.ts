@@ -12,7 +12,7 @@ import {
   Token,
   User,
 } from "generated";
-import { getTokenConfig, normalizeAmountToUSD, convertToEthUnits } from "./tokenConfig";
+import { getTokenConfig, normalizeAmountToUSD, convertToUSDUnits } from "./tokenConfig";
 
 BoringVault.Approval.handler(async ({ event, context }) => {
   const entity: Approval = {
@@ -69,21 +69,20 @@ BoringVault.Enter.handler(async ({ event, context }) => {
     context.Token.set(token);
   }
 
-  // Handle DailyDepositAggregate
+    // Handle DailyDepositAggregate
   const date = new Date(Number(event.block.timestamp) * 1000).toISOString().split('T')[0]; // YYYY-MM-DD format
-  const dailyAggregateId = `${date}_${event.params.asset.toLowerCase()}`;
-
+  const dailyAggregateId = date; // Use date as unique ID since all assets are stablecoins
+  
   let dailyAggregate = await context.DailyDepositAggregate.get(dailyAggregateId);
-
+  
   if (!dailyAggregate) {
     // Create new daily aggregate
     const normalizedAmount = normalizeAmountToUSD(event.params.amount, event.params.asset);
     dailyAggregate = {
       id: dailyAggregateId,
       date: date,
-      asset: event.params.asset,
       totalAmount: normalizedAmount,
-      totalAmountEth: convertToEthUnits(normalizedAmount),
+      totalAmountUSD: convertToUSDUnits(normalizedAmount),
       depositCount: 1,
     };
   } else {
@@ -93,7 +92,7 @@ BoringVault.Enter.handler(async ({ event, context }) => {
     dailyAggregate = {
       ...dailyAggregate,
       totalAmount: newTotalAmount,
-      totalAmountEth: convertToEthUnits(newTotalAmount),
+      totalAmountUSD: convertToUSDUnits(newTotalAmount),
       depositCount: dailyAggregate.depositCount + 1,
     };
   }

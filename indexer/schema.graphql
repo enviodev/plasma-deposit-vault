@@ -57,9 +57,8 @@ type Token {
 type DailyDepositAggregate {
   id: ID! # e.g. "2025-07-13"
   date: String!
-  asset: String!
   totalAmount: BigInt!
-  totalAmountEth: BigInt! # normalized to ETH (18 decimals) for readability
+  totalAmountUSD: BigInt! # normalized to USD units for readability
   depositCount: Int!
 }
 
