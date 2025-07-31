@@ -61,4 +61,16 @@ export function normalizeAmountToUSD(amount: bigint, tokenAddress: string): bigi
     }
 
     return normalizeAmount(amount, tokenConfig.decimals);
+}
+
+export function convertToEthUnits(amount: bigint): bigint {
+    // Convert from wei (18 decimals) to ETH units
+    // This rounds to the nearest ETH unit for readability
+    const ethDecimals = 18;
+    const targetDecimals = 0; // ETH units (no decimals)
+    const decimalDiff = ethDecimals - targetDecimals;
+
+    // Round to nearest ETH unit
+    const halfUnit = BigInt(10 ** (decimalDiff - 1)); // Half of the smallest unit
+    return (amount + halfUnit) / BigInt(10 ** decimalDiff);
 } 

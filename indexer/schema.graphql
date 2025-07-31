@@ -59,6 +59,7 @@ type DailyDepositAggregate {
   date: String!
   asset: String!
   totalAmount: BigInt!
+  totalAmountEth: BigInt! # normalized to ETH (18 decimals) for readability
   depositCount: Int!
 }
 

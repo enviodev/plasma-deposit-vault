@@ -12,7 +12,7 @@ import {
   Token,
   User,
 } from "generated";
-import { getTokenConfig, normalizeAmountToUSD } from "./tokenConfig";
+import { getTokenConfig, normalizeAmountToUSD, convertToEthUnits } from "./tokenConfig";
 
 BoringVault.Approval.handler(async ({ event, context }) => {
   const entity: Approval = {
@@ -77,18 +77,23 @@ BoringVault.Enter.handler(async ({ event, context }) => {
 
   if (!dailyAggregate) {
     // Create new daily aggregate
+    const normalizedAmount = normalizeAmountToUSD(event.params.amount, event.params.asset);
     dailyAggregate = {
       id: dailyAggregateId,
       date: date,
       asset: event.params.asset,
-      totalAmount: normalizeAmountToUSD(event.params.amount, event.params.asset),
+      totalAmount: normalizedAmount,
+      totalAmountEth: convertToEthUnits(normalizedAmount),
       depositCount: 1,
     };
   } else {
     // Update existing daily aggregate
+    const normalizedAmount = normalizeAmountToUSD(event.params.amount, event.params.asset);
+    const newTotalAmount = dailyAggregate.totalAmount + normalizedAmount;
     dailyAggregate = {
       ...dailyAggregate,
-      totalAmount: dailyAggregate.totalAmount + normalizeAmountToUSD(event.params.amount, event.params.asset),
+      totalAmount: newTotalAmount,
+      totalAmountEth: convertToEthUnits(newTotalAmount),
       depositCount: dailyAggregate.depositCount + 1,
     };
   }
