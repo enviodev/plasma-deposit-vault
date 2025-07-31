@@ -68,6 +68,32 @@ BoringVault.Enter.handler(async ({ event, context }) => {
     context.Token.set(token);
   }
 
+  // Handle DailyDepositAggregate
+  const date = new Date(Number(event.block.timestamp) * 1000).toISOString().split('T')[0]; // YYYY-MM-DD format
+  const dailyAggregateId = `${date}_${event.params.asset.toLowerCase()}`;
+
+  let dailyAggregate = await context.DailyDepositAggregate.get(dailyAggregateId);
+
+  if (!dailyAggregate) {
+    // Create new daily aggregate
+    dailyAggregate = {
+      id: dailyAggregateId,
+      date: date,
+      asset: event.params.asset,
+      totalAmount: event.params.amount,
+      depositCount: 1,
+    };
+  } else {
+    // Update existing daily aggregate
+    dailyAggregate = {
+      ...dailyAggregate,
+      totalAmount: dailyAggregate.totalAmount + event.params.amount,
+      depositCount: dailyAggregate.depositCount + 1,
+    };
+  }
+
+  context.DailyDepositAggregate.set(dailyAggregate);
+
   const entity: BoringVault_Enter = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     from: event.params.from,

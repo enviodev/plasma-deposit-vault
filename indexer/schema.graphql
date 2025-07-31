@@ -53,3 +53,11 @@ type Token {
   depositCount: Int!
   lastDepositTimestamp: BigInt
 }
+
+type DailyDepositAggregate {
+  id: ID! # e.g. "2025-07-13"
+  date: String!
+  asset: String!
+  totalAmount: BigInt!
+  depositCount: Int!
+}
