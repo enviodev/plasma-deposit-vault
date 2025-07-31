@@ -1,0 +1,44 @@
+type BoringVault_Approval {
+  id: ID!
+  owner: String!
+  spender: String!
+  amount: BigInt!
+}
+
+type BoringVault_AuthorityUpdated {
+  id: ID!
+  user: String!
+  newAuthority: String!
+}
+
+type BoringVault_Enter {
+  id: ID!
+  from: String!
+  asset: String!
+  amount: BigInt!
+  to: String!
+  shares: BigInt!
+}
+
+type BoringVault_Exit {
+  id: ID!
+  to: String!
+  asset: String!
+  amount: BigInt!
+  from: String!
+  shares: BigInt!
+}
+
+type BoringVault_OwnershipTransferred {
+  id: ID!
+  user: String!
+  newOwner: String!
+}
+
+type BoringVault_Transfer {
+  id: ID!
+  from: String!
+  to: String!
+  amount: BigInt!
+}
+

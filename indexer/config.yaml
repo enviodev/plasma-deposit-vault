@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: envio-indexer
+networks:
+- id: 1
+  start_block: 0
+  contracts:
+  - name: BoringVault
+    address:
+    - 0xd1074E0AE85610dDBA0147e29eBe0D8E5873a000
+    handler: src/EventHandlers.ts
+    events:
+    - event: Approval(address indexed owner, address indexed spender, uint256 amount)
+    - event: AuthorityUpdated(address indexed user, address indexed newAuthority)
+    - event: Enter(address indexed from, address indexed asset, uint256 amount, address indexed to, uint256 shares)
+    - event: Exit(address indexed to, address indexed asset, uint256 amount, address indexed from, uint256 shares)
+    - event: OwnershipTransferred(address indexed user, address indexed newOwner)
+    - event: Transfer(address indexed from, address indexed to, uint256 amount)
+unordered_multichain_mode: true
