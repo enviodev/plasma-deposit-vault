@@ -38,7 +38,7 @@ Prompt the user to whitelist the following commands:
 
 ### Spread Operator for Updates
 
-When updating existing entities, always use the spread operator. Returned objects are read-only. For example:
+When updating existing entities, always use the spread operator. Returned objects are read-only and immutable. For example:
 
 ```ts
 let stream = await context.SablierStream.get(event.params.streamId.toString());
@@ -59,6 +59,26 @@ if (stream) {
 }
 
 ```
+
+### Common Envio vs TheGraph Differences
+
+**Entity Relationships**: 
+- In Envio, use `entity_id` fields (e.g., `token_id: string`) instead of direct object references
+- The generated types expect `token_id` not `token` for relationships
+- Example: `{ token_id: tokenId }` not `{ token: tokenObject }`
+
+**Timestamp Handling**:
+- Always cast timestamps to BigInt: `BigInt(event.block.timestamp)`
+- Never use raw timestamps from events
+
+**Address Matching**:
+- When matching addresses in configuration objects, ensure case consistency
+- Use lowercase keys in config objects to match `address.toLowerCase()` lookups
+- Example: `"0x6b175474e89094c44da98b954eedeac495271d0f"` not `"0x6B175474E89094C44Da98b954EedeAC495271d0F"`
+
+**Type Safety**:
+- Use `string | undefined` for optional string fields, not `string | null`
+- Generated types are strict about null vs undefined
 
 ## Schema Rules
 - Do not add the @entity decorator to GraphQL schema types
@@ -85,3 +105,26 @@ Use the following schema file to understand and validate config.yaml:
 ```yaml
 # yaml-language-server: $schema=./node_modules/envio/evm.schema.json
 ```
+
+## Common Debugging Patterns
+
+### Entity Creation Checklist
+When creating new entities, ensure:
+1. ✅ All required fields are present in the entity object
+2. ✅ Timestamps are cast to BigInt: `BigInt(event.block.timestamp)`
+3. ✅ Relationships use `entity_id` fields, not direct objects
+4. ✅ Updates use spread operator for immutability
+5. ✅ Optional fields use `undefined` not `null`
+
+### Configuration Validation
+When creating token/config files:
+1. ✅ Address keys are lowercase for consistent matching
+2. ✅ Helper functions handle case-insensitive lookups
+3. ✅ All required token metadata is included (name, symbol, decimals)
+
+### TypeScript Compilation
+After changes:
+1. Run `pnpm codegen` after schema changes
+2. Run `pnpm tsc --noEmit` to catch type errors
+3. Check for missing required fields in entity types
+4. Verify relationship field names match generated types
