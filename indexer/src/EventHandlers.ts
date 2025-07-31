@@ -10,6 +10,7 @@ import {
   OwnershipTransferred,
   Transfer,
   Token,
+  User,
 } from "generated";
 import { getTokenConfig } from "./tokenConfig";
 
@@ -93,6 +94,40 @@ BoringVault.Enter.handler(async ({ event, context }) => {
   }
 
   context.DailyDepositAggregate.set(dailyAggregate);
+
+  // Handle User entity
+  const userId = event.params.from.toLowerCase();
+  let user = await context.User.get(userId);
+  
+  if (!user) {
+    // Create new user entity
+    user = {
+      id: userId,
+      address: event.params.from,
+      totalShares: event.params.shares,
+      totalDeposits: event.params.amount,
+      depositCount: 1,
+      firstDepositTimestamp: BigInt(event.block.timestamp),
+      lastDepositTimestamp: BigInt(event.block.timestamp),
+      tokensDeposited: [event.params.asset.toLowerCase()],
+    };
+  } else {
+    // Update existing user entity
+    const tokensDeposited = user.tokensDeposited.includes(event.params.asset.toLowerCase()) 
+      ? user.tokensDeposited 
+      : [...user.tokensDeposited, event.params.asset.toLowerCase()];
+    
+    user = {
+      ...user,
+      totalShares: user.totalShares + event.params.shares,
+      totalDeposits: user.totalDeposits + event.params.amount,
+      depositCount: user.depositCount + 1,
+      lastDepositTimestamp: BigInt(event.block.timestamp),
+      tokensDeposited: tokensDeposited,
+    };
+  }
+
+  context.User.set(user);
 
   const entity: Enter = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,

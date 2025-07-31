@@ -61,3 +61,14 @@ type DailyDepositAggregate {
   totalAmount: BigInt!
   depositCount: Int!
 }
+
+type User {
+  id: ID! # user address
+  address: String!
+  totalShares: BigInt!
+  totalDeposits: BigInt! # can do this as we assume all deposits are the same value pegged to usd
+  depositCount: Int!
+  firstDepositTimestamp: BigInt
+  lastDepositTimestamp: BigInt
+  tokensDeposited: [String!]! # list of token addresses deposited
+}
