@@ -80,6 +80,13 @@ if (stream) {
 - Use `string | undefined` for optional string fields, not `string | null`
 - Generated types are strict about null vs undefined
 
+**Decimal Normalization**:
+- **ALWAYS normalize amounts** when adding tokens with different decimal places
+- Create helper functions to convert all amounts to a standard decimal (e.g., 18 decimals)
+- Example: USDC (6 decimals) + DAI (18 decimals) requires normalization before addition
+- Use `normalizeAmountToUSD()` or similar functions for all amount calculations
+- Never add raw amounts from different tokens without normalization
+
 ## Schema Rules
 - Do not add the @entity decorator to GraphQL schema types
 - Avoid schema fields like dailyVolume or other time-series fields that aggregate over time — these are typically inaccurate

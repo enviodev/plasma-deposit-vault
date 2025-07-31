@@ -12,7 +12,7 @@ import {
   Token,
   User,
 } from "generated";
-import { getTokenConfig } from "./tokenConfig";
+import { getTokenConfig, normalizeAmountToUSD } from "./tokenConfig";
 
 BoringVault.Approval.handler(async ({ event, context }) => {
   const entity: Approval = {
@@ -52,7 +52,7 @@ BoringVault.Enter.handler(async ({ event, context }) => {
         name: tokenConfig.name,
         symbol: tokenConfig.symbol,
         decimals: tokenConfig.decimals,
-        totalDeposits: event.params.amount,
+        totalDeposits: normalizeAmountToUSD(event.params.amount, event.params.asset),
         depositCount: 1,
         lastDepositTimestamp: BigInt(event.block.timestamp),
       };
@@ -60,7 +60,7 @@ BoringVault.Enter.handler(async ({ event, context }) => {
       // Update existing token entity
       token = {
         ...token,
-        totalDeposits: token.totalDeposits + event.params.amount,
+        totalDeposits: token.totalDeposits + normalizeAmountToUSD(event.params.amount, event.params.asset),
         depositCount: token.depositCount + 1,
         lastDepositTimestamp: BigInt(event.block.timestamp),
       };
@@ -81,14 +81,14 @@ BoringVault.Enter.handler(async ({ event, context }) => {
       id: dailyAggregateId,
       date: date,
       asset: event.params.asset,
-      totalAmount: event.params.amount,
+      totalAmount: normalizeAmountToUSD(event.params.amount, event.params.asset),
       depositCount: 1,
     };
   } else {
     // Update existing daily aggregate
     dailyAggregate = {
       ...dailyAggregate,
-      totalAmount: dailyAggregate.totalAmount + event.params.amount,
+      totalAmount: dailyAggregate.totalAmount + normalizeAmountToUSD(event.params.amount, event.params.asset),
       depositCount: dailyAggregate.depositCount + 1,
     };
   }
@@ -98,14 +98,14 @@ BoringVault.Enter.handler(async ({ event, context }) => {
   // Handle User entity
   const userId = event.params.from.toLowerCase();
   let user = await context.User.get(userId);
-  
+
   if (!user) {
     // Create new user entity
     user = {
       id: userId,
       address: event.params.from,
       totalShares: event.params.shares,
-      totalDeposits: event.params.amount,
+      totalDeposits: normalizeAmountToUSD(event.params.amount, event.params.asset),
       depositCount: 1,
       firstDepositTimestamp: BigInt(event.block.timestamp),
       lastDepositTimestamp: BigInt(event.block.timestamp),
@@ -113,14 +113,14 @@ BoringVault.Enter.handler(async ({ event, context }) => {
     };
   } else {
     // Update existing user entity
-    const tokensDeposited = user.tokensDeposited.includes(event.params.asset.toLowerCase()) 
-      ? user.tokensDeposited 
+    const tokensDeposited = user.tokensDeposited.includes(event.params.asset.toLowerCase())
+      ? user.tokensDeposited
       : [...user.tokensDeposited, event.params.asset.toLowerCase()];
-    
+
     user = {
       ...user,
       totalShares: user.totalShares + event.params.shares,
-      totalDeposits: user.totalDeposits + event.params.amount,
+      totalDeposits: user.totalDeposits + normalizeAmountToUSD(event.params.amount, event.params.asset),
       depositCount: user.depositCount + 1,
       lastDepositTimestamp: BigInt(event.block.timestamp),
       tokensDeposited: tokensDeposited,

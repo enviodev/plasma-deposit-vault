@@ -34,4 +34,31 @@ export const TOKEN_CONFIGS: Record<string, TokenConfig> = {
 
 export function getTokenConfig(address: string): TokenConfig | null {
     return TOKEN_CONFIGS[address.toLowerCase()] || null;
+}
+
+export function normalizeAmount(amount: bigint, decimals: number): bigint {
+    // Convert to 18 decimal places (standard for calculations)
+    const targetDecimals = 18;
+    const decimalDiff = targetDecimals - decimals;
+
+    if (decimalDiff > 0) {
+        // Need to multiply (e.g., USDC 6 decimals -> 18 decimals)
+        return amount * BigInt(10 ** decimalDiff);
+    } else if (decimalDiff < 0) {
+        // Need to divide (e.g., if we had a token with 20 decimals -> 18 decimals)
+        return amount / BigInt(10 ** Math.abs(decimalDiff));
+    } else {
+        // Already 18 decimals
+        return amount;
+    }
+}
+
+export function normalizeAmountToUSD(amount: bigint, tokenAddress: string): bigint {
+    const tokenConfig = getTokenConfig(tokenAddress);
+    if (!tokenConfig) {
+        // If token not configured, assume 18 decimals
+        return amount;
+    }
+
+    return normalizeAmount(amount, tokenConfig.decimals);
 } 
