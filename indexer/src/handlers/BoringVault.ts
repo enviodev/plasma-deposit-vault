@@ -2,19 +2,19 @@
  * Please refer to https://docs.envio.dev for a thorough guide on all Envio indexer features
  */
 import {
-  BoringVault,
-  Approval,
-  AuthorityUpdated,
-  Enter,
-  Exit,
-  OwnershipTransferred,
-  Transfer,
-  Token,
-  User,
-} from "generated";
-import { getTokenConfig, normalizeAmountToUSD, convertToUSDUnits } from "./tokenConfig";
+  indexer,
+  type Approval,
+  type AuthorityUpdated,
+  type Enter,
+  type Exit,
+  type OwnershipTransferred,
+  type Transfer,
+  type Token,
+  type User,
+} from "envio";
+import { getTokenConfig, normalizeAmountToUSD, convertToUSDUnits } from "../tokenConfig";
 
-BoringVault.Approval.handler(async ({ event, context }) => {
+indexer.onEvent({ contract: "BoringVault", event: "Approval" }, async ({ event, context }) => {
   const entity: Approval = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     owner: event.params.owner,
@@ -25,7 +25,7 @@ BoringVault.Approval.handler(async ({ event, context }) => {
   context.Approval.set(entity);
 });
 
-BoringVault.AuthorityUpdated.handler(async ({ event, context }) => {
+indexer.onEvent({ contract: "BoringVault", event: "AuthorityUpdated" }, async ({ event, context }) => {
   const entity: AuthorityUpdated = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     user: event.params.user,
@@ -35,7 +35,7 @@ BoringVault.AuthorityUpdated.handler(async ({ event, context }) => {
   context.AuthorityUpdated.set(entity);
 });
 
-BoringVault.Enter.handler(async ({ event, context }) => {
+indexer.onEvent({ contract: "BoringVault", event: "Enter" }, async ({ event, context }) => {
   // Handle Token entity first
   const tokenConfig = getTokenConfig(event.params.asset);
   let tokenId: string | undefined = undefined;
@@ -70,7 +70,7 @@ BoringVault.Enter.handler(async ({ event, context }) => {
   }
 
   // Handle DailyDepositAggregate
-  const date = new Date(Number(event.block.timestamp) * 1000).toISOString().split('T')[0]; // YYYY-MM-DD format
+  const date = new Date(Number(event.block.timestamp) * 1000).toISOString().slice(0, 10); // YYYY-MM-DD format
   const dailyAggregateId = date; // Use date as unique ID since all assets are stablecoins
 
   let dailyAggregate = await context.DailyDepositAggregate.get(dailyAggregateId);
@@ -147,7 +147,7 @@ BoringVault.Enter.handler(async ({ event, context }) => {
   context.Enter.set(entity);
 });
 
-BoringVault.Exit.handler(async ({ event, context }) => {
+indexer.onEvent({ contract: "BoringVault", event: "Exit" }, async ({ event, context }) => {
   const entity: Exit = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     to: event.params.to,
@@ -160,7 +160,7 @@ BoringVault.Exit.handler(async ({ event, context }) => {
   context.Exit.set(entity);
 });
 
-BoringVault.OwnershipTransferred.handler(async ({ event, context }) => {
+indexer.onEvent({ contract: "BoringVault", event: "OwnershipTransferred" }, async ({ event, context }) => {
   const entity: OwnershipTransferred = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     user: event.params.user,
@@ -170,7 +170,7 @@ BoringVault.OwnershipTransferred.handler(async ({ event, context }) => {
   context.OwnershipTransferred.set(entity);
 });
 
-BoringVault.Transfer.handler(async ({ event, context }) => {
+indexer.onEvent({ contract: "BoringVault", event: "Transfer" }, async ({ event, context }) => {
   const entity: Transfer = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     from: event.params.from,
